@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg18
+    environment:
+      POSTGRES_DB: semantic
+      POSTGRES_USER: semantic
+      POSTGRES_PASSWORD: ${COURSE_DB_PASSWORD:?Set COURSE_DB_PASSWORD in the local .env file}
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U semantic -d semantic"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - semantic-data:/var/lib/postgresql
+volumes:
+  semantic-data:

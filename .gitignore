@@ -1,0 +1,8 @@
+/node_modules/
+/.model-cache/
+/.embeddings/
+/.pglite/
+/.npm-cache/
+/results/
+/.env
+*.log
