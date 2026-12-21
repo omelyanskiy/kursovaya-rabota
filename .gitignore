@@ -1,8 +1,9 @@
-/node_modules/
+/.venv/
+/.pip-cache/
+/.postgres/
 /.model-cache/
 /.embeddings/
-/.pglite/
-/.npm-cache/
 /results/
 /.env
+__pycache__/
 *.log
